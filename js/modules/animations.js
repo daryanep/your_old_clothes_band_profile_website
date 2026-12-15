@@ -62,11 +62,17 @@ function initSplitText() {
 
 function initScrollReveal() {
   const revealElements = document.querySelectorAll(SELECTORS.reveal);
+  if (revealElements.length === 0) return;
+
+  if (!('IntersectionObserver' in window)) {
+    revealElements.forEach((el) => el.classList.add('is-revealed'));
+    return;
+  }
 
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
           entry.target.classList.add('is-revealed');
           revealObserver.unobserve(entry.target);
         }
@@ -75,5 +81,12 @@ function initScrollReveal() {
     CONFIG.animationObserver
   );
 
-  revealElements.forEach((el) => revealObserver.observe(el));
+  revealElements.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      el.classList.add('is-revealed');
+    } else {
+      revealObserver.observe(el);
+    }
+  });
 }

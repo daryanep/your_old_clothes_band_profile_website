@@ -23,6 +23,7 @@
 
 .release__artwork {
   position: relative;
+  isolation: isolate;
 }
 
 .release__artwork-frame {

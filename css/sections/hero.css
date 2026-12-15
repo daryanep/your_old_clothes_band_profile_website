@@ -4,6 +4,7 @@
 
 .hero {
   position: relative;
+  isolation: isolate;
   min-height: 100dvh;
   display: flex;
   align-items: center;

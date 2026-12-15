@@ -243,7 +243,7 @@ export const SITE_CONFIG = {
       },
       {
         id: 'gal-04',
-        src: 'https://images.pexels.com/photos/1676284/pexels-photo-1676284.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        src: 'https://images.pexels.com/photos/995301/pexels-photo-995301.jpeg?auto=compress&cs=tinysrgb&w=1200',
         alt: 'Drummer playing a vintage drum kit during recording',
         caption: 'Studio day three — the take that made the album',
         span: null,
@@ -391,8 +391,8 @@ export const SITE_CONFIG = {
     backToTopOffset: 600,
     eventsPreviewLimit: 3,
     animationObserver: {
-      rootMargin: '0px 0px -10% 0px',
-      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px',
+      threshold: 0.02,
     },
     reduceMotion:
       typeof window !== 'undefined' &&
