@@ -1,33 +1,8 @@
 /**
- * Events Data Module — Your Old Clothes
- * Schema: { id, title, date (YYYY-MM-DD), time, venue, city, ticketLink, status, poster }
- * The events engine compares each event's date to the client's current date
- * and automatically sorts into upcoming vs. past.
+ * Events Data Proxy — Your Old Clothes
+ * Data now lives in js/core/config.js (SITE_CONFIG.events.items).
  */
 
-const events = [
-  {
-    id: 'evt-001',
-    title: 'Afterclass',
-    date: '2026-07-18',
-    time: '17:00',
-    venue: 'Fairway Cafe',
-    city: 'Bogor',
-    ticketLink: 'https://eratix.id/e/after-class',
-    status: 'Completed',
-    poster: '',
-  },
-  {
-    id: 'evt-002',
-    title: 'Areska',
-    date: '2026-11-14',
-    time: '21:30',
-    venue: 'Panas Dingin Cafe',
-    city: 'Jakarta',
-    ticketLink: '',
-    status: 'Completed',
-    poster: '',
-  }
-];
+import { SITE_CONFIG } from '../core/config.js';
 
-export default events;
+export default SITE_CONFIG.events.items;

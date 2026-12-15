@@ -56,6 +56,10 @@
   grid-gap: var(--space-4);
 }
 
+.gallery__grid--empty {
+  grid-auto-rows: auto;
+}
+
 .gallery__item {
   position: relative;
   overflow: hidden;

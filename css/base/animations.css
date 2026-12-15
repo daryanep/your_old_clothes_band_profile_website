@@ -169,7 +169,7 @@
 
 .stagger-1 { --reveal-delay: 80ms;  --letter-delay: 40ms; }
 .stagger-2 { --reveal-delay: 160ms; --letter-delay: 80ms; }
-.stagger-3 { --reveal-display: 240ms; --letter-delay: 120ms; }
+.stagger-3 { --reveal-delay: 240ms; --letter-delay: 120ms; }
 .stagger-4 { --reveal-delay: 320ms; --letter-delay: 160ms; }
 .stagger-5 { --reveal-delay: 400ms; --letter-delay: 200ms; }
 .stagger-6 { --reveal-delay: 480ms; --letter-delay: 240ms; }

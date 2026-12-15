@@ -8,16 +8,44 @@
   left: 0;
   right: 0;
   z-index: var(--z-sticky);
+  color: var(--color-text-light);
   transition:
     background-color var(--duration-base) var(--ease-out),
     border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
     padding var(--duration-base) var(--ease-out);
   padding: var(--space-6) var(--container-px);
   border-bottom: 1px solid transparent;
 }
 
+.site-header:not(.is-scrolled) .site-logo__text .t-accent-font {
+  color: var(--color-neutral-400);
+}
+
+.site-header:not(.is-scrolled) .site-nav__link::after {
+  background: var(--color-text-light);
+}
+
+.site-header:not(.is-scrolled) .site-nav__link.is-active {
+  color: var(--color-text-light);
+}
+
+.site-header:not(.is-scrolled) .nav-toggle__line {
+  background: var(--color-text-light);
+}
+
+.site-header:not(.is-scrolled) .btn--primary {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.site-header:not(.is-scrolled) .btn--primary:hover {
+  background: var(--color-text-light);
+}
+
 .site-header.is-scrolled {
   background: rgba(247, 245, 242, 0.92);
+  color: var(--color-text);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom-color: var(--color-border);

@@ -1,10 +1,9 @@
 /**
  * Contact Form Module — Your Old Clothes
- * Uses Web3Forms API to send form submissions to your email inbox.
- * Get your free access key at https://web3forms.com
+ * Reads form configuration, endpoints, and messages from SITE_CONFIG.contact.form.
  */
 
-import { SELECTORS, CONFIG } from '../core/config.js';
+import { SITE_CONFIG, SELECTORS } from '../core/config.js';
 
 export function initContactForm() {
   const form = document.querySelector(SELECTORS.contactForm);
@@ -12,7 +11,8 @@ export function initContactForm() {
 
   const status = document.querySelector(SELECTORS.formStatus);
   const submitBtn = form.querySelector('[type="submit"]');
-  const btnLabel = submitBtn ? submitBtn.textContent : '';
+  const formConfig = SITE_CONFIG.contact.form;
+  const messages = formConfig.messages || {};
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -23,43 +23,44 @@ export function initContactForm() {
     const message = (formData.get('message') || '').toString().trim();
 
     if (!name || !email || !message) {
-      showStatus(status, 'Please fill in all fields before sending.', 'error');
+      showStatus(status, messages.missingFields || 'Please fill in all fields before sending.', 'error');
       return;
     }
 
     if (!isValidEmail(email)) {
-      showStatus(status, 'Please enter a valid email address.', 'error');
+      showStatus(status, messages.invalidEmail || 'Please enter a valid email address.', 'error');
       return;
     }
 
-    if (CONFIG.web3formsAccessKey === 'YOUR_ACCESS_KEY_HERE') {
-      showStatus(status, 'Form not configured yet — see instructions below.', 'error');
+    if (!formConfig.web3formsAccessKey || formConfig.web3formsAccessKey === 'YOUR_ACCESS_KEY_HERE') {
+      showStatus(
+        status,
+        messages.notConfigured || 'Form not configured yet — please email us directly.',
+        'error'
+      );
       return;
     }
 
+    const originalLabel = submitBtn ? submitBtn.textContent : formConfig.submitLabel;
     if (submitBtn) {
-      submitBtn.textContent = 'Sending...';
+      submitBtn.textContent = formConfig.sendingLabel || 'Sending...';
       submitBtn.disabled = true;
     }
 
     try {
       const payload = {
-        access_key: CONFIG.web3formsAccessKey,
+        access_key: formConfig.web3formsAccessKey,
         name,
         email,
-        subject: `New message from ${name} — Your Old Clothes`,
-        from_name: 'Your Old Clothes — Website',
+        subject: `New message from ${name} — ${SITE_CONFIG.brand.name}`,
+        from_name: `${SITE_CONFIG.brand.name} — Website`,
         subject_line: `New message from ${name}`,
       };
 
       const subjectField = formData.get('subject');
-      if (subjectField) {
-        payload.message = `Subject: ${subjectField}\n\n${message}`;
-      } else {
-        payload.message = message;
-      }
+      payload.message = subjectField ? `Subject: ${subjectField}\n\n${message}` : message;
 
-      const response = await fetch(CONFIG.web3formsEndpoint, {
+      const response = await fetch(formConfig.web3formsEndpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -71,16 +72,28 @@ export function initContactForm() {
       const result = await response.json();
 
       if (result.success) {
-        showStatus(status, `Thanks ${name}! Your message has been sent.`, 'success');
+        const successMsg =
+          typeof messages.success === 'function'
+            ? messages.success(name)
+            : `Thanks ${name}! Your message has been sent.`;
+        showStatus(status, successMsg, 'success');
         form.reset();
       } else {
-        showStatus(status, 'Something went wrong. Please try again or email us directly.', 'error');
+        showStatus(
+          status,
+          messages.error || 'Something went wrong. Please try again or email us directly.',
+          'error'
+        );
       }
-    } catch (err) {
-      showStatus(status, 'Network error. Please check your connection and try again.', 'error');
+    } catch {
+      showStatus(
+        status,
+        messages.networkError || 'Network error. Please check your connection and try again.',
+        'error'
+      );
     } finally {
       if (submitBtn) {
-        submitBtn.textContent = btnLabel;
+        submitBtn.textContent = originalLabel;
         submitBtn.disabled = false;
       }
     }

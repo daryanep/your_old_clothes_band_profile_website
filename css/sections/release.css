@@ -222,6 +222,26 @@
   flex-shrink: 0;
 }
 
+.release__subtitle {
+  color: var(--color-neutral-400);
+  font-size: var(--text-lg);
+}
+
+.release__inner--empty {
+  grid-template-columns: 1fr;
+}
+
+.release__artwork-frame--placeholder {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed var(--color-border-dark);
+}
+
+.release__streaming-empty {
+  font-family: var(--font-accent);
+  font-size: var(--text-lg);
+  color: var(--color-neutral-400);
+}
+
 /* --- Responsive --- */
 
 @media (max-width: 880px) {

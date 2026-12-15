@@ -254,16 +254,7 @@
 /* --- Events Empty State --- */
 
 .events__empty {
-  text-align: center;
-  padding: var(--space-20) var(--space-4);
-  color: var(--color-text-muted);
-}
-
-.events__empty p {
-  font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  font-style: italic;
-  margin: 0 auto;
+  grid-column: 1 / -1;
 }
 
 /* --- Events CTA --- */
