@@ -14,8 +14,19 @@ const events = [
     venue: 'Fairway Cafe',
     city: 'Bogor',
     ticketLink: 'https://eratix.id/e/after-class',
-    status: 'On Sale',
-    poster: '/assets/images/events/event-poster-fairway.jpg',
+    status: 'Completed',
+    poster: '',
+  },
+  {
+    id: 'evt-002',
+    title: 'Areska',
+    date: '2026-11-14',
+    time: '21:30',
+    venue: 'Panas Dingin Cafe',
+    city: 'Jakarta',
+    ticketLink: '',
+    status: 'Completed',
+    poster: '',
   }
 ];
 

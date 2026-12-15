@@ -6,7 +6,7 @@
 const release = {
   title: 'Menunda Noda',
   subtitle: 'ur warmest shirts',
-  releaseDate: '',
+  releaseDate: 'Coming Soon',
   type: 'EP',
   tracks: 4,
   artwork: 'https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=800',
