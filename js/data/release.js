@@ -4,14 +4,14 @@
  */
 
 const release = {
-  title: 'Arogan',
+  title: 'Menunda Noda',
   subtitle: 'ur warmest shirts',
-  releaseDate: '2026-07-14',
-  type: 'Single',
-  tracks: 1,
+  releaseDate: '',
+  type: 'EP',
+  tracks: 4,
   artwork: 'https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=800',
   description:
-    'TES',
+    'Menunda Noda is a collection of songs that explore the themes of nostalgia, longing, and the passage of time. Each track is a reflection on personal experiences and emotions, capturing the essence of fleeting moments and cherished memories. The EP invites listeners to immerse themselves in a sonic journey that resonates with the universal human experience.',
   links: {
     spotify: 'https://open.spotify.com',
     youtube: 'https://youtube.com',
